@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Festivalcompanion")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20d7c631ce6c31a084271fab19b68b13c2928159")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b47dd2112fdf0b7b23be2bfdabe87c8bdeb63d54")]
 [assembly: System.Reflection.AssemblyProductAttribute("Festivalcompanion")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Festivalcompanion")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
