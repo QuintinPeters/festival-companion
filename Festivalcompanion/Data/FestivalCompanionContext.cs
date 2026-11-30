@@ -19,5 +19,7 @@ public class FestivalCompanionContext(
             .HasIndex(u => u.Email)
             .IsUnique();
     }
+
+public DbSet<Wallet> Wallet { get; set; } = default!;
 }
 
