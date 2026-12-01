@@ -1,9 +1,14 @@
-﻿@{
+﻿@using System.Security.Claims
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <div>controller: @ViewContext.RouteData.Values["controller"] | page: @ViewContext.RouteData.Values["page"] | path: @Context.Request.Path</div>  
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div>
+    <div class="rounded-3xl bg-[url(/lib/Festival.webp)] w-full min-h-64 bg-center bg-cover p-8 flex items-end">
+        <div class="text-background text-4xl font-semibold ">
+            <p class="leading-4">Welkom,</p>
+            <p class="leading-4">@User.FindFirstValue(ClaimTypes.GivenName)</p>
+        </div>
+    </div>
 </div>

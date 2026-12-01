@@ -21,15 +21,26 @@ namespace Festivalcompanion.Controllers
         }
 
         // GET: User/Details/5
-        public async Task<IActionResult> Details(int? id)
+        [Authorize]
+        public async Task<IActionResult> Profile(int? id)
         {
-            if (id == null)
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null || id == null)
             {
                 return NotFound();
             }
 
+            // Controleer of de gebruiker zijn eigen profiel opvraagt
+            if (!int.TryParse(userId, out var authenticatedUserId) ||
+                authenticatedUserId != id.Value)
+            {
+                return Forbid();
+            }
+
             var user = await context.Users
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(u => u.Id == authenticatedUserId);
+
             if (user == null)
             {
                 return NotFound();
