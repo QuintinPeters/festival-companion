@@ -31,6 +31,26 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
+[/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Festival/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVzdGl2YWwvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Festival/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVzdGl2YWwvRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Festival/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVzdGl2YWwvRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Festival/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVzdGl2YWwvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Festival/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVzdGl2YWwvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/quintinpeters/RiderProjects/Festivalcompanion/Festivalcompanion/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
