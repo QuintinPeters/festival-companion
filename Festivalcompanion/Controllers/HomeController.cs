@@ -20,10 +20,20 @@ public class HomeController(FestivalCompanionContext context) : Controller
             return RedirectToAction("Login", "User");
 
         var user = await context.Users
+            .Include(u => u.FestivalUsers)
+            .ThenInclude(fu => fu.Festival)
             .FirstOrDefaultAsync(u => u.Id == int.Parse(userId));
 
         if (user == null)
             return NotFound();
+
+        var nextFestival = user.FestivalUsers
+            .Select(fu => fu.Festival)
+            .Where(f => f.StartDate >= DateOnly.FromDateTime(DateTime.Today))
+            .OrderBy(f => f.StartDate)
+            .FirstOrDefault();
+
+        ViewBag.NextFestival = nextFestival;
 
         return View(user);
     }

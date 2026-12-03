@@ -255,5 +255,17 @@ namespace Festivalcompanion.Controllers
         {
             return context.Users.Any(e => e.Id == id);
         }
+        
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+
+            return RedirectToAction("Index", "Home");
+        }
     }
 }

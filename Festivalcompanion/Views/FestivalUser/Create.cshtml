@@ -1,0 +1,52 @@
+@model IEnumerable<Festivalcompanion.Models.Festival>
+@{
+    ViewData["Title"] = "Create"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="space-y-6">
+    <h1 class="text-3xl font-bold">Ontdek festivals</h1>
+    <p class="text-gray-500">Kies een festival om toe te voegen aan jouw account.</p>
+
+    <div asp-validation-summary="All" class="text-red-500"></div>
+
+    @if (!Model.Any())
+    {
+        <p>Er zijn momenteel geen aankomende festivals beschikbaar.</p>
+    }
+    else
+    {
+        <div class="flex flex-col gap-6">
+            @foreach (var festival in Model)
+            {
+                <div class="rounded-2xl overflow-hidden shadow-md">
+                    <img src="@festival.FestivalImage"
+                         alt="@festival.Name"
+                         class="w-full h-48 object-cover"/>
+
+                    <div class="p-4 space-y-3">
+                        <h2 class="text-xl font-bold">@festival.Name</h2>
+
+                        <p>@festival.Location</p>
+
+                        <p>
+                            @festival.StartDate.ToString("dd-MM-yyyy")
+                            - @festival.EndDate.ToString("dd-MM-yyyy")
+                        </p>
+
+                        <form asp-action="Create" method="post">
+                            <input type="hidden"
+                                   name="festivalId"
+                                   value="@festival.Id"/>
+
+                            <button type="submit"
+                                    class="w-full bg-primary text-white rounded-xl p-3">
+                                Festival toevoegen
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+

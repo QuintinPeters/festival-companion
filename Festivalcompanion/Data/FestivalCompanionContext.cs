@@ -10,6 +10,7 @@ public class FestivalCompanionContext(
     public DbSet<User> Users { get; set; }
     public DbSet<Festival> Festivals { get; set; }
     public DbSet<Transaction> Transactions { get; set; }
+    public DbSet<FestivalUser> FestivalUsers { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -19,6 +20,12 @@ public class FestivalCompanionContext(
             .HasIndex(u => u.Email)
             .IsUnique();
         
+        modelBuilder.Entity<FestivalUser>()
+            .HasIndex(fu => new { fu.FestivalId, fu.UserId })
+            .IsUnique();
+        modelBuilder.Entity<FestivalUser>()
+            .ToTable("FestivalUsers");
+
         modelBuilder.Entity<FestivalUser>()
             .HasIndex(fu => new { fu.FestivalId, fu.UserId })
             .IsUnique();
@@ -163,5 +170,6 @@ public class FestivalCompanionContext(
     }
 
 public DbSet<Wallet> Wallet { get; set; } = default!;
+
 }
 

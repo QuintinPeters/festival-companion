@@ -8,5 +8,7 @@ public class Festival
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
     public string FestivalImage { get; set; } = null!;
+    
+    public ICollection<FestivalUser> FestivalUsers { get; set; } = new List<FestivalUser>();
 
 }
