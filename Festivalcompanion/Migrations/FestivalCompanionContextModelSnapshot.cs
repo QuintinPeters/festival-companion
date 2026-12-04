@@ -211,7 +211,7 @@ namespace Festivalcompanion.Migrations
                     b.HasIndex("FestivalId", "UserId")
                         .IsUnique();
 
-                    b.ToTable("FestivalUser");
+                    b.ToTable("FestivalUsers", (string)null);
                 });
 
             modelBuilder.Entity("Festivalcompanion.Models.Transaction", b =>
@@ -283,7 +283,12 @@ namespace Festivalcompanion.Migrations
                     b.Property<float>("Balance")
                         .HasColumnType("real");
 
+                    b.Property<int>("FestivalUserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("FestivalUserId");
 
                     b.ToTable("Wallet");
                 });
@@ -291,13 +296,13 @@ namespace Festivalcompanion.Migrations
             modelBuilder.Entity("Festivalcompanion.Models.FestivalUser", b =>
                 {
                     b.HasOne("Festivalcompanion.Models.Festival", "Festival")
-                        .WithMany()
+                        .WithMany("FestivalUsers")
                         .HasForeignKey("FestivalId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Festivalcompanion.Models.User", "User")
-                        .WithMany()
+                        .WithMany("FestivalUsers")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -316,6 +321,27 @@ namespace Festivalcompanion.Migrations
                         .IsRequired();
 
                     b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Wallet", b =>
+                {
+                    b.HasOne("Festivalcompanion.Models.FestivalUser", "FestivalUser")
+                        .WithMany()
+                        .HasForeignKey("FestivalUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FestivalUser");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Festival", b =>
+                {
+                    b.Navigation("FestivalUsers");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.User", b =>
+                {
+                    b.Navigation("FestivalUsers");
                 });
 #pragma warning restore 612, 618
         }
