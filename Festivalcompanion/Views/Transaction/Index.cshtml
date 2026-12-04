@@ -1,0 +1,36 @@
+@model IEnumerable<Festivalcompanion.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="">
+<h1 class="text-center">Mijn transacties</h1>
+    <div class="w-full flex flex-col Ω">
+        @foreach (var transaction in Model)
+        {
+            var (title, colorClass, sign) = transaction.Type switch
+            {
+                Transaction.TransactionType.Purchased => ("Muntjes aankoop", "text-primary", "+"),
+                Transaction.TransactionType.Earned => ("Muntjes verdiend", "text-primary", "+"),
+                Transaction.TransactionType.Spent => ("Muntjes uitgegeven", "text-accent", "-"),
+                Transaction.TransactionType.Donated => ("Muntjes gedoneerd", "text-accent", "-"),
+                _ => ("Onbekende transactie", "text-foreground", "")
+            };
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="m-0">@title</h4>
+                    <p class="m-0 text-sm text-gray-500">
+                        @transaction.Date.ToString("dd-MM-yyyy")
+                    </p>
+                </div>
+
+                <p class="m-0 font-semibold text-xl @colorClass">
+                    @sign @transaction.Amount
+                </p>
+            </div>
+        }
+    </div>
+</div>

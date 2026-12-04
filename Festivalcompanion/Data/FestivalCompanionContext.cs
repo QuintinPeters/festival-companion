@@ -12,6 +12,8 @@ public class FestivalCompanionContext(
     public DbSet<Transaction> Transactions { get; set; }
     public DbSet<FestivalUser> FestivalUsers { get; set; }
     
+    public DbSet<Wristband> Wristbands { get; set; }
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
