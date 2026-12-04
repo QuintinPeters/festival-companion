@@ -1,0 +1,43 @@
+@model Festivalcompanion.Models.FestivalUserViewModel
+
+@{
+    ViewData["Title"] = "Balans";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div>
+    <div class="my-6">
+        
+        @* <button class="flex flex-row gap-4 items-center justify-around border border-foreground !rounded-full px-2 py-1"> *@
+        @*     Datum *@
+        @*     <svg class="h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg> *@
+        @* </button> *@
+
+    </div>
+    <div class="flex flex-col gap-4">
+    @foreach (var festival in Model.FestivalUsers)
+    {
+        var wallet = Model.Wallet.FirstOrDefault(w => w.FestivalUserId == festival.Id);
+        <a asp-controller="Wallet"
+           asp-action="Details"
+           asp-route-id="@festival.Id"
+           class="relative block h-36 overflow-hidden rounded-3xl bg-neutral-900 shadow-lg text-decoration-none">
+            <img src="@festival.Festival.FestivalImage" alt="" loading="lazy"
+                 class="absolute inset-0 h-[100% + 5px] w-full object-cover"/>
+
+            <div class="relative flex h-full flex-col justify-center px-4 py-0 text-background">
+                <h2 class="text-xl !font-black !mt-[-30px]">@festival.Festival.Name</h2>
+                <p class="mt-0.5 text-sm">
+                    Balans:
+                    <span class="font-bold text-accent">@(wallet?.Balance)</span>
+                    muntjes
+                </p>
+            </div>
+        </a>
+    }
+    <a href="FestivalUser/create"
+       class="relative h-36 overflow-hidden rounded-3xl bg-background shadow-lg text-decoration-none border-2 border-dashed border-primary flex items-center justify-center ">
+        <svg class="h-20 aspect-square fill-primary stroke-1 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e3e3e3"><path d="M11,13H6q-0.42,0-0.71-0.29Q5,12.43 5,12t0.29-0.71T6,11h5V6q0-0.43 0.29-0.71T12,5t0.71,0.29T13,6v5h5q0.43,0 0.71,0.29T19,12t-0.29,0.71T18,13H13v5q0,0.43-0.29,0.71T12,19t-0.71-0.29Q11,18.43 11,18V13Z"/></svg>
+    </a>
+    </div>
+</div>

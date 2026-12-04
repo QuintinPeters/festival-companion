@@ -6,4 +6,5 @@ riderModule.iml
 .env
 .idea
 Festivalcompanion/obj
+compose.yaml
 Festivalscanner/nfc_scanner/secrets.h

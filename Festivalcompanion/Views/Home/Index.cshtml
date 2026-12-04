@@ -1,8 +1,42 @@
-﻿@{
+﻿@using System.Security.Claims
+@model Festivalcompanion.Models.User
+
+@{
     ViewData["Title"] = "Home Page";
+    var nextFestival = ViewBag.NextFestival as Festivalcompanion.Models.Festival;
+
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="flex flex-col gap-3">
+    <div class="rounded-3xl bg-[url(/lib/Festival.webp)] w-full min-h-64 bg-center bg-cover p-8 flex items-end">
+        <div class="text-background text-4xl font-semibold ">
+            <p class="leading-4">Welkom,</p>
+            <p class="leading-4">@User.FindFirstValue(ClaimTypes.GivenName)</p>
+        </div>
+    </div>
+        @if (nextFestival != null)
+        {
+    <div class="bg-background rounded-3xl shadow-lg flex">
+            
+            <img src="@nextFestival.FestivalImage"
+                 alt="@nextFestival.Name"
+                 class=" h-48 object-cover"/>
+
+            <div class="p-4">
+                <h2 class="text-2xl font-bold">@nextFestival.Name</h2>
+                <p>@nextFestival.Location</p>
+                <p>
+                    @nextFestival.StartDate.ToString("dd MMMM yyyy")
+                    - @nextFestival.EndDate.ToString("dd MMMM yyyy")
+                </p>
+        </div>
+    </div>
+        
+        }
+        else
+        {
+            <div class="bg-background rounded-3xl shadow-lg px-4 py-2">
+                <p>Je hebt nog geen aankomende festivals.</p>
+            </div>
+        }
 </div>
