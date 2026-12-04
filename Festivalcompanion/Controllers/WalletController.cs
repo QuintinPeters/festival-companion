@@ -7,8 +7,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using FestivalCompanion.Data;
 using Festivalcompanion.Models;
+using System.Security.Claims;
 
-namespace Festivalcompanion.Views
+namespace Festivalcompanion.Controllers
 {
     public class WalletController : Controller
     {
@@ -19,27 +20,65 @@ namespace Festivalcompanion.Views
             _context = context;
         }
 
+        private int GetUserId() =>
+            int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        
         // GET: Wallet
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Wallet.ToListAsync());
+            var userId = GetUserId();
+
+            var viewModel = new FestivalUserViewModel
+            {
+                FestivalUsers = await _context.FestivalUsers
+                    .Include(fu => fu.Festival)
+                    .Where(fu => fu.UserId == userId)
+                    .AsNoTracking()
+                    .ToListAsync(),
+
+                Wallet = await _context.Wallet
+                    .AsNoTracking()
+                    .Where(w => w.FestivalUser.UserId == userId)
+                    .ToListAsync()
+            };
+
+            return View(viewModel);
+        }
+
+
+        public async Task<IActionResult> Add()
+        {
+            var userId = GetUserId();
+
+            var viewModel = new FestivalUserViewModel
+            {
+                Festivals = await _context.Festivals
+                    .Where(f => !_context.FestivalUsers
+                        .Any(fu => fu.UserId == userId && fu.FestivalId == f.Id))
+                    .ToListAsync()
+            };
+
+            return View(viewModel);
         }
 
         // GET: Wallet/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
+
+            var userId = GetUserId();
 
             var wallet = await _context.Wallet
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (wallet == null)
-            {
-                return NotFound();
-            }
+                .Include(w => w.FestivalUser)
+                .ThenInclude(fu => fu.Festival)
+                .FirstOrDefaultAsync(w => w.FestivalUserId == id
+                                          && w.FestivalUser.UserId == userId);
 
+            if (wallet == null)
+                return NotFound();
+
+            ViewBag.Festival = wallet.FestivalUser.Festival;
             return View(wallet);
         }
 
@@ -69,16 +108,19 @@ namespace Festivalcompanion.Views
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
-            var wallet = await _context.Wallet.FindAsync(id);
-            if (wallet == null)
-            {
+            var festival = await _context.Festivals.FindAsync(id);
+            if (festival == null)
                 return NotFound();
-            }
-            return View(wallet);
+
+            var festivalUser = await _context.FestivalUsers
+                .FirstOrDefaultAsync(fu => fu.FestivalId == id);
+            if (festivalUser == null)
+                return NotFound();
+
+            ViewBag.Festival = festival;
+            return View(festivalUser);
         }
 
         // POST: Wallet/Edit/5
@@ -152,6 +194,69 @@ namespace Festivalcompanion.Views
         private bool WalletExists(int id)
         {
             return _context.Wallet.Any(e => e.Id == id);
+        }
+        
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Join(int festivalId)
+        {
+            var userId = GetUserId();
+            
+            var festival = await _context.Festivals.FindAsync(festivalId);
+            if (festival == null) return NotFound();
+
+            var festivalUser = await _context.FestivalUsers
+                .FirstOrDefaultAsync(fu => fu.UserId == userId && fu.FestivalId == festivalId);
+
+            if (festivalUser == null)
+            {
+                festivalUser = new FestivalUser
+                {
+                    FestivalId = festivalId,
+                    UserId = userId
+                };
+
+                _context.FestivalUsers.Add(festivalUser);
+                await _context.SaveChangesAsync();
+            }
+
+            var hasWallet = await _context.Wallet
+                .AnyAsync(wallet => wallet.FestivalUserId == festivalUser.Id);
+
+            if (!hasWallet)
+            {
+                _context.Wallet.Add(new Wallet
+                {
+                    FestivalUserId = festivalUser.Id,
+                    Balance = 0
+                });
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+        
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddBalance(int id, int amount)
+        {
+            var userId = GetUserId();
+
+            var wallet = await _context.Wallet
+                .FirstOrDefaultAsync(w => w.Id == id
+                                          && w.FestivalUser.UserId == userId);
+
+            if (wallet == null) return NotFound();
+
+            if (amount <= 0)
+            {
+                return RedirectToAction(nameof(Details), new { id = wallet.FestivalUserId });
+            }
+
+            wallet.Balance += amount;
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Details), new { id = wallet.FestivalUserId });
         }
     }
 }

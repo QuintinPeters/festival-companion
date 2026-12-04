@@ -82,21 +82,31 @@ namespace Festivalcompanion.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (userId == null)
+            if (!int.TryParse(userId, out var parsedUserId))
                 return RedirectToAction("Login", "User");
 
-            var parsedUserId = int.Parse(userId);
+            var alreadyJoined = await _context.FestivalUsers
+                .AnyAsync(fu => fu.FestivalId == festivalId && fu.UserId == parsedUserId);
 
-                var festivalUser = new FestivalUser
-                {
-                    FestivalId = festivalId,
-                    UserId = parsedUserId
-                };
-                
-                _context.FestivalUsers.Add(festivalUser);
-                await _context.SaveChangesAsync();
-
+            if (alreadyJoined)
                 return RedirectToAction(nameof(Index));
+
+            var festivalUser = new FestivalUser
+            {
+                FestivalId = festivalId,
+                UserId = parsedUserId
+            };
+
+            var wallet = new Wallet
+            {
+                Balance = 0,
+                FestivalUser = festivalUser
+            };
+
+            _context.Wallet.Add(wallet);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: FestivalUser/Edit/5
