@@ -24,6 +24,77 @@ public class FestivalCompanionContext(
         modelBuilder.Entity<Wristband>().ToTable("wristbands");
         modelBuilder.Entity<Wallet>().ToTable("wallet");
         
+        modelBuilder.Entity<User>(entity =>
+    {
+        entity.ToTable("users");
+
+        entity.Property(u => u.Id).HasColumnName("id");
+        entity.Property(u => u.Name).HasColumnName("name");
+        entity.Property(u => u.Email).HasColumnName("email");
+        entity.Property(u => u.Password).HasColumnName("password");
+        entity.Property(u => u.Verified).HasColumnName("verified");
+
+        entity.HasIndex(u => u.Email).IsUnique();
+    });
+
+    // Festivals
+    modelBuilder.Entity<Festival>(entity =>
+    {
+        entity.ToTable("festival");
+
+        entity.Property(f => f.Id).HasColumnName("id");
+        entity.Property(f => f.Name).HasColumnName("name");
+        entity.Property(f => f.Location).HasColumnName("location");
+        entity.Property(f => f.StartDate).HasColumnName("start_date");
+        entity.Property(f => f.EndDate).HasColumnName("end_date");
+        entity.Property(f => f.FestivalImage).HasColumnName("image");
+    });
+
+    // Festival Users
+    modelBuilder.Entity<FestivalUser>(entity =>
+    {
+        entity.ToTable("festival_user");
+
+        entity.Property(fu => fu.Id).HasColumnName("id");
+        entity.Property(fu => fu.UserId).HasColumnName("user_id");
+        entity.Property(fu => fu.FestivalId).HasColumnName("festival_id");
+
+        entity.HasIndex(fu => new { fu.FestivalId, fu.UserId })
+            .IsUnique();
+    });
+
+    // Wristbands
+    modelBuilder.Entity<Wristband>(entity =>
+    {
+        entity.ToTable("wristband");
+
+        entity.Property(w => w.Id).HasColumnName("id");
+        entity.Property(w => w.NfcUid).HasColumnName("nfc_uid");
+        entity.Property(w => w.UserId).HasColumnName("user_id");
+        entity.Property(w => w.Status).HasColumnName("status");
+    });
+
+    // Transactions
+    modelBuilder.Entity<Transaction>(entity =>
+    {
+        entity.ToTable("transactions");
+
+        entity.Property(t => t.Id).HasColumnName("id");
+        entity.Property(t => t.WalletId).HasColumnName("wallet_id");
+        entity.Property(t => t.Amount).HasColumnName("amount");
+        entity.Property(t => t.Status).HasColumnName("status");
+    });
+
+    // Wallet
+    modelBuilder.Entity<Wallet>(entity =>
+    {
+        entity.ToTable("wallet");
+
+        entity.Property(w => w.Id).HasColumnName("id");
+        entity.Property(w => w.FestivalUserId).HasColumnName("festival_user_id");
+        entity.Property(w => w.Balance).HasColumnName("balance");
+    });
+        
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();
