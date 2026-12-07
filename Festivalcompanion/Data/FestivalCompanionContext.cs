@@ -35,6 +35,9 @@ public class FestivalCompanionContext(
         entity.Property(u => u.Verified).HasColumnName("verified");
 
         entity.HasIndex(u => u.Email).IsUnique();
+        entity.HasMany(u => u.FestivalUsers)
+            .WithOne()
+            .HasForeignKey(fu => fu.UserId);
     });
 
     // Festivals
@@ -94,7 +97,8 @@ public class FestivalCompanionContext(
         entity.Property(w => w.FestivalUserId).HasColumnName("festival_user_id");
         entity.Property(w => w.Balance).HasColumnName("balance");
     });
-        
+
+// User
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();
