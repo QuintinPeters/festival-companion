@@ -17,7 +17,13 @@ public class FestivalCompanionContext(
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
+        modelBuilder.Entity<User>().ToTable("users");
+        modelBuilder.Entity<Festival>().ToTable("festivals");
+        modelBuilder.Entity<Transaction>().ToTable("transactions");
+        modelBuilder.Entity<FestivalUser>().ToTable("festival_user");
+        modelBuilder.Entity<Wristband>().ToTable("wristbands");
+        modelBuilder.Entity<Wallet>().ToTable("wallet");
+        
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();
