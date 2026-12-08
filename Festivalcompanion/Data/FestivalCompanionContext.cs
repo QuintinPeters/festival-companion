@@ -10,6 +10,8 @@ public class FestivalCompanionContext(
     public DbSet<User> Users { get; set; }
     public DbSet<Festival> Festivals { get; set; }
     public DbSet<Transaction> Transactions { get; set; }
+
+    public DbSet<Quest> Quests { get; set; } = default!;
     public DbSet<FestivalUser> FestivalUsers { get; set; }
     
     public DbSet<Wristband> Wristbands { get; set; }
