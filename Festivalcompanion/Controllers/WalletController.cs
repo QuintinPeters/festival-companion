@@ -254,6 +254,16 @@ namespace Festivalcompanion.Controllers
             }
 
             wallet.Balance += amount;
+
+            _context.Transactions.Add(new Transaction
+            {
+                Date = DateTime.UtcNow,
+                Amount = amount,
+                Status = Transaction.TransactionStatus.Successful,
+                Type = Transaction.TransactionType.Purchased,
+                WalletId = wallet.Id
+            });
+            
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Details), new { id = wallet.FestivalUserId });

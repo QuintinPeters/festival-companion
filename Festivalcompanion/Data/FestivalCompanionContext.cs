@@ -13,18 +13,19 @@ public class FestivalCompanionContext(
 
     public DbSet<Quest> Quests { get; set; } = default!;
     public DbSet<FestivalUser> FestivalUsers { get; set; }
+    public DbSet<Wallet> Wallet { get; set; } = default!;
     
     public DbSet<Wristband> Wristbands { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<User>().ToTable("users");
-        modelBuilder.Entity<Festival>().ToTable("festivals");
-        modelBuilder.Entity<Transaction>().ToTable("transactions");
-        modelBuilder.Entity<FestivalUser>().ToTable("festival_user");
-        modelBuilder.Entity<Wristband>().ToTable("wristbands");
-        modelBuilder.Entity<Wallet>().ToTable("wallet");
+        modelBuilder.Entity<User>();
+        modelBuilder.Entity<Festival>();
+        modelBuilder.Entity<Transaction>();
+        modelBuilder.Entity<FestivalUser>();
+        modelBuilder.Entity<Wristband>();
+        modelBuilder.Entity<Wallet>();
         
         modelBuilder.Entity<User>(entity =>
     {
@@ -254,7 +255,6 @@ public class FestivalCompanionContext(
 );
     }
 
-public DbSet<Wallet> Wallet { get; set; } = default!;
 
 }
 
