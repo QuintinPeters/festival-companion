@@ -206,12 +206,11 @@ namespace Festivalcompanion.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FestivalId");
+
                     b.HasIndex("UserId");
 
-                    b.HasIndex("FestivalId", "UserId")
-                        .IsUnique();
-
-                    b.ToTable("FestivalUsers", (string)null);
+                    b.ToTable("FestivalUsers");
                 });
 
             modelBuilder.Entity("Festivalcompanion.Models.Transaction", b =>
@@ -269,9 +268,6 @@ namespace Festivalcompanion.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Email")
-                        .IsUnique();
-
                     b.ToTable("Users");
                 });
 
@@ -286,9 +282,39 @@ namespace Festivalcompanion.Migrations
                     b.Property<float>("Balance")
                         .HasColumnType("real");
 
+                    b.Property<int>("FestivalUserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("FestivalUserId");
+
                     b.ToTable("Wallet");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Wristband", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("NfcUid")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Wristbands");
                 });
 
             modelBuilder.Entity("Festivalcompanion.Models.FestivalUser", b =>
@@ -319,6 +345,28 @@ namespace Festivalcompanion.Migrations
                         .IsRequired();
 
                     b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Wallet", b =>
+                {
+                    b.HasOne("Festivalcompanion.Models.FestivalUser", "FestivalUser")
+                        .WithMany()
+                        .HasForeignKey("FestivalUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FestivalUser");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Wristband", b =>
+                {
+                    b.HasOne("Festivalcompanion.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Festivalcompanion.Models.Festival", b =>
