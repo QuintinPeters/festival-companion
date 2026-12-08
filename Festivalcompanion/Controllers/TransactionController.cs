@@ -14,7 +14,10 @@ namespace Festivalcompanion.Controllers
     {
         public async Task<IActionResult> Index()
         {
-            var festivalCompanionContext = context.Transactions.Include(t => t.Wallet);
+            var festivalCompanionContext = context.Transactions
+                .Include(t => t.Wallet)
+                .OrderByDescending(t => t.Date);
+
             return View(await festivalCompanionContext.ToListAsync());
         }
 

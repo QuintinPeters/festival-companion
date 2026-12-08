@@ -16,12 +16,7 @@ namespace Festivalcompanion.Migrations
                 name: "IX_FestivalUsers_FestivalId_UserId",
                 table: "FestivalUsers");
 
-            migrationBuilder.AddColumn<int>(
-                name: "FestivalUserId",
-                table: "Wallet",
-                type: "integer",
-                nullable: false,
-                defaultValue: 0);
+
 
             migrationBuilder.CreateTable(
                 name: "Wristbands",
@@ -44,10 +39,7 @@ namespace Festivalcompanion.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Wallet_FestivalUserId",
-                table: "Wallet",
-                column: "FestivalUserId");
+
 
             migrationBuilder.CreateIndex(
                 name: "IX_FestivalUsers_FestivalId",
@@ -59,36 +51,23 @@ namespace Festivalcompanion.Migrations
                 table: "Wristbands",
                 column: "UserId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Wallet_FestivalUsers_FestivalUserId",
-                table: "Wallet",
-                column: "FestivalUserId",
-                principalTable: "FestivalUsers",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+      
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Wallet_FestivalUsers_FestivalUserId",
-                table: "Wallet");
+        
 
             migrationBuilder.DropTable(
                 name: "Wristbands");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Wallet_FestivalUserId",
-                table: "Wallet");
 
             migrationBuilder.DropIndex(
                 name: "IX_FestivalUsers_FestivalId",
                 table: "FestivalUsers");
 
-            migrationBuilder.DropColumn(
-                name: "FestivalUserId",
-                table: "Wallet");
+
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_Email",
