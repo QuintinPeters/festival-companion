@@ -1,13 +1,68 @@
+@using System.Security.Claims
 @model Festivalcompanion.Models.User
 
 @{
     ViewData["Title"] = "Profiel";
     Layout = "~/Views/Shared/_Layout.cshtml";
+        var nameParts = Model.Name?
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries) ?? [];
+
+        var initials = nameParts.Length > 1
+            ? $"{nameParts[0][0]}{nameParts[^1][0]}".ToUpper()
+            : nameParts.FirstOrDefault()?.Substring(0, 1).ToUpper() ?? "?";
 }
+    <div class="px-6 flex flex-col gap-4 justify-between h-full">
+        <div class="flex flex-col items-center gap-4">
+            <h1>Profile</h1>
 
+            <div class="rounded-full bg-linear-to-tr from-primary via-secondary to-accent text-white flex items-center justify-center w-24 h-24">
+                <p class="text-3xl font-bold p-0 m-0">@initials</p>
+            </div>
 
-<div class="flex flex-col items-center">
-    <h1>profile</h1>
-    
-    <h4>@Html.DisplayFor(model => model.Name)</h4>
-</div>
+            <h4 class="text-3xl font-bold">@Html.DisplayFor(model => model.Name)</h4>
+        </div>
+        
+        <div class="flex flex-col gap-2 ">
+            <a asp-controller="User" asp-action="Edit" asp-route-id="@Model.Id" class=" py-4 px-4 flex justify-between items-center gap-2 shadow-md bg-background rounded-3xl">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                         class="fill-foreground">
+                        <path
+                            d="M9.18,10.83Q8,9.65 8,8T9.18,5.18T12,4t2.83,1.18T16,8t-1.17,2.82T12,12T9.18,10.83ZM4,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T12,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T20,17.2V20H4Zm2-2H18V17.2q0-0.27-0.14-0.5q-0.14-0.22-0.36-0.35q-1.35-0.68-2.72-1.01T12,15T9.23,15.34T6.5,16.35Q6.28,16.48 6.14,16.7Q6,16.93 6,17.2V18Zm7.41-8.59Q14,8.82 14,8T13.41,6.59T12,6T10.59,6.59Q10,7.18 10,8t0.59,1.41T12,10t1.41-0.59ZM12,8Zm0,10Z"/>
+                    </svg>
+                    <h4 class="m-0">Mijn account</h4>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class="fill-foreground"><path d="M8.03,22L6.25,20.23L14.48,12L6.25,3.77L8.03,2l10,10l-10,10Z"/></svg>
+            </a>
+            
+            <a asp-action="Index" asp-controller="Wristband" class="py-4 px-4 flex justify-between items-center gap-2 shadow-md bg-background rounded-3xl">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" class="fill-foreground"><path d="M8.4,14.65q0.22-0.6 0.36-1.26T8.9,12q0-0.73-0.14-1.39T8.4,9.35L6.55,10.1Q6.7,10.55 6.8,11.02T6.9,12T6.8,12.98T6.55,13.9L8.4,14.65ZM11.6,16q0.42-0.95 0.61-1.95T12.4,12T12.21,9.95T11.6,8L9.75,8.75q0.35,0.75 0.5,1.56T10.4,12t-0.15,1.69t-0.5,1.56L11.6,16Zm3.25,1.35q0.52-1.25 0.79-2.59Q15.9,13.43 15.9,12T15.64,9.24T14.85,6.65L13,7.45q0.45,1.05 0.68,2.2T13.9,12t-0.22,2.35T13,16.55l1.85,0.8ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/></svg>
+                    <h4 class="m-0">Mijn Bandje</h4>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class="fill-foreground"><path d="M8.03,22L6.25,20.23L14.48,12L6.25,3.77L8.03,2l10,10l-10,10Z"/></svg>
+            </a>
+            
+            <a asp-controller="FestivalUser" asp-action="index" class="py-4 px-4 flex justify-between items-center gap-2 shadow-md bg-background rounded-3xl">
+                <div class="flex items-center gap-2">  
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" class="fill-foreground"><path d="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z"/></svg>
+                    <h4 class="m-0">Mijn Festivals</h4>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class="fill-foreground"><path d="M8.03,22L6.25,20.23L14.48,12L6.25,3.77L8.03,2l10,10l-10,10Z"/></svg>
+            </a>
+            
+            <a asp-controller="Transaction" asp-action="Index" class="py-4 px-4 flex justify-between items-center gap-2 shadow-md bg-background rounded-3xl ">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" class="fill-foreground"><path d="M14,13q-1.25,0-2.13-0.88T11,10t0.88-2.13T14,7t2.13,0.88T17,10t-0.88,2.13T14,13ZM7,16q-0.82,0-1.41-0.59T5,14V6Q5,5.18 5.59,4.59T7,4H21q0.83,0 1.41,0.59Q23,5.18 23,6v8q0,0.82-0.59,1.41T21,16H7Zm2-2H19q0-0.83 0.59-1.41T21,12V8q-0.82,0-1.41-0.59T19,6H9Q9,6.82 8.41,7.41Q7.83,8 7,8v4q0.83,0 1.41,0.59Q9,13.18 9,14Zm11,6H3q-0.82,0-1.41-0.59T1,18V7H3V18H20v2ZM7,14V6v8Z"/></svg>
+                    <h4 class="m-0">Mijn Transacties</h4>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class="fill-foreground"><path d="M8.03,22L6.25,20.23L14.48,12L6.25,3.77L8.03,2l10,10l-10,10Z"/></svg>
+            </a>
+        </div>
+        <form asp-controller="User" asp-action="Logout" class="mt-auto py-3 px-4 shadow-md bg-accent/30 border border-accent! rounded-3xl">
+            <button type="submit" class="flex gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" class="fill-accent"><path d="M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3h7V5H5V19h7v2H5Zm11-4l-1.38-1.45L17.18,13H9V11h8.18L14.63,8.45L16,7l5,5l-5,5Z"/></svg>
+            <h4 class="m-0 text-accent!">Uitloggen</h4>
+            </button>
+        </form>
+    </div>

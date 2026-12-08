@@ -1,0 +1,21 @@
+﻿@model Festivalcompanion.Models.FestivalUserViewModel
+
+<main class="flex flex-col gap-4">
+    @foreach (var festival in Model.Festivals)
+    {
+        <form asp-controller="Wallet" asp-action="Join" method="post">
+            <input type="hidden" name="festivalId" value="@festival.Id" />
+
+            <button type="submit"
+                    class="relative block h-36 w-full overflow-hidden rounded-3xl bg-neutral-900 shadow-lg text-left">
+
+                <img src="@festival.FestivalImage" alt="" loading="lazy"
+                     class="absolute inset-0 h-full w-full object-cover" />
+
+                <div class="relative flex h-full flex-col justify-center px-4 py-0 text-background">
+                    <h2 class="text-xl !font-black !mt-[-30px]">@festival.Name</h2>
+                </div>
+            </button>
+        </form>
+    }
+</main>

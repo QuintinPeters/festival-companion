@@ -4,7 +4,8 @@ public class Wristband
 {
     public enum status
     {
-        
+        active,
+        inactive
     }
     
     public int Id { get; set; }

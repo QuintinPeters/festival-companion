@@ -21,15 +21,15 @@
     <link rel="stylesheet" href="~/Festivalcompanion.styles.css" asp-append-version="true"/>
 
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 <header class="p-2">
     <img src="/lib/logo.png"
          alt="Festival Companion Banner"
          class="w-56 h-auto"/>
 </header>
 
-<div class="container">
-    <main role="main" class="pb-3">
+<div class="container  pb-24">
+    <main role="main" class="h-full">
         @RenderBody()
     </main>
 </div>

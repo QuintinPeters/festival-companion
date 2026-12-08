@@ -19,4 +19,6 @@ public class User
     public string ConfirmPassword { get; set; } = string.Empty;
     public bool Verified { get; set; }
     
+    public ICollection<FestivalUser> FestivalUsers { get; set; } = new List<FestivalUser>();
+    
 }

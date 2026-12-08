@@ -1,6 +1,6 @@
 
 @model Festivalcompanion.Models.User
-
+@using System.Security.Claims
 @{
     ViewData["Title"] = "Registeren";
     Layout = "~/Views/Shared/_GuestLayout.cshtml";
@@ -90,7 +90,7 @@
         </div>
 
         <button type="submit"
-                class="w-full rounded-full bg-gradient-to-br from-primary via-secondary to-accent py-4 text-lg font-semibold text-white transition-opacity hover:opacity-90">
+                class="w-full rounded-full bg-linear-to-br from-primary via-secondary to-accent py-4 text-lg font-semibold text-white transition-opacity hover:opacity-90">
             Registreren →
         </button>
 

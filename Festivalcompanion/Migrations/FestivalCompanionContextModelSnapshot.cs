@@ -30,8 +30,12 @@ namespace Festivalcompanion.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("FestivalImage")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Location")
                         .IsRequired()
@@ -41,12 +45,173 @@ namespace Festivalcompanion.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
 
                     b.HasKey("Id");
 
                     b.ToTable("Festivals");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            EndDate = new DateOnly(2027, 3, 28),
+                            FestivalImage = "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Schijndel",
+                            Name = "Paaspop",
+                            StartDate = new DateOnly(2027, 3, 26)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            EndDate = new DateOnly(2027, 3, 28),
+                            FestivalImage = "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Amsterdam",
+                            Name = "DGTL",
+                            StartDate = new DateOnly(2027, 3, 26)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            EndDate = new DateOnly(2027, 6, 13),
+                            FestivalImage = "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Hilvarenbeek",
+                            Name = "Best Kept Secret",
+                            StartDate = new DateOnly(2027, 6, 11)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            EndDate = new DateOnly(2027, 6, 20),
+                            FestivalImage = "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Landgraaf",
+                            Name = "Pinkpop",
+                            StartDate = new DateOnly(2027, 6, 18)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            EndDate = new DateOnly(2027, 6, 27),
+                            FestivalImage = "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Biddinghuizen",
+                            Name = "Defqon.1",
+                            StartDate = new DateOnly(2027, 6, 24)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            EndDate = new DateOnly(2027, 6, 26),
+                            FestivalImage = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Brouwersdam",
+                            Name = "Concert at SEA",
+                            StartDate = new DateOnly(2027, 6, 24)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            EndDate = new DateOnly(2027, 7, 4),
+                            FestivalImage = "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Beuningen",
+                            Name = "Down The Rabbit Hole",
+                            StartDate = new DateOnly(2027, 7, 2)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            EndDate = new DateOnly(2027, 7, 11),
+                            FestivalImage = "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Hilvarenbeek",
+                            Name = "Awakenings Festival",
+                            StartDate = new DateOnly(2027, 7, 9)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            EndDate = new DateOnly(2027, 7, 11),
+                            FestivalImage = "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Rotterdam",
+                            Name = "North Sea Jazz",
+                            StartDate = new DateOnly(2027, 7, 9)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            EndDate = new DateOnly(2027, 7, 18),
+                            FestivalImage = "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Lichtenvoorde",
+                            Name = "Zwarte Cross",
+                            StartDate = new DateOnly(2027, 7, 15)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            EndDate = new DateOnly(2027, 8, 1),
+                            FestivalImage = "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Amsterdam",
+                            Name = "Dekmantel",
+                            StartDate = new DateOnly(2027, 7, 28)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            EndDate = new DateOnly(2027, 8, 1),
+                            FestivalImage = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Roermond",
+                            Name = "Solar Weekend",
+                            StartDate = new DateOnly(2027, 7, 29)
+                        },
+                        new
+                        {
+                            Id = 13,
+                            EndDate = new DateOnly(2027, 8, 22),
+                            FestivalImage = "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Biddinghuizen",
+                            Name = "Lowlands",
+                            StartDate = new DateOnly(2027, 8, 20)
+                        },
+                        new
+                        {
+                            Id = 14,
+                            EndDate = new DateOnly(2027, 8, 29),
+                            FestivalImage = "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Haarlemmermeer",
+                            Name = "Mysteryland",
+                            StartDate = new DateOnly(2027, 8, 27)
+                        },
+                        new
+                        {
+                            Id = 15,
+                            EndDate = new DateOnly(2027, 8, 29),
+                            FestivalImage = "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=85",
+                            Location = "Hilvarenbeek",
+                            Name = "Decibel Outdoor",
+                            StartDate = new DateOnly(2027, 8, 27)
+                        });
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.FestivalUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FestivalId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("FestivalId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("FestivalUsers", (string)null);
                 });
 
             modelBuilder.Entity("Festivalcompanion.Models.Transaction", b =>
@@ -64,6 +229,9 @@ namespace Festivalcompanion.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
                         .HasColumnType("integer");
 
                     b.Property<int>("WalletId")
@@ -123,6 +291,25 @@ namespace Festivalcompanion.Migrations
                     b.ToTable("Wallet");
                 });
 
+            modelBuilder.Entity("Festivalcompanion.Models.FestivalUser", b =>
+                {
+                    b.HasOne("Festivalcompanion.Models.Festival", "Festival")
+                        .WithMany("FestivalUsers")
+                        .HasForeignKey("FestivalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Festivalcompanion.Models.User", "User")
+                        .WithMany("FestivalUsers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Festival");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Festivalcompanion.Models.Transaction", b =>
                 {
                     b.HasOne("Festivalcompanion.Models.Wallet", "Wallet")
@@ -132,6 +319,16 @@ namespace Festivalcompanion.Migrations
                         .IsRequired();
 
                     b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.Festival", b =>
+                {
+                    b.Navigation("FestivalUsers");
+                });
+
+            modelBuilder.Entity("Festivalcompanion.Models.User", b =>
+                {
+                    b.Navigation("FestivalUsers");
                 });
 #pragma warning restore 612, 618
         }

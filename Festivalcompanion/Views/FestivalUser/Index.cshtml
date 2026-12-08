@@ -1,0 +1,49 @@
+@model IEnumerable<Festivalcompanion.Models.FestivalUser>
+@{
+    ViewData["title"] = "Mijn festival";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="flex flex-col gap-3 px-2">
+    <div class="grid grid-cols-3 items-center w-full">
+
+        <h2 class="text-right col-span-2">
+            Mijn festivals
+        </h2>
+
+        <div class="flex justify-end col-start-3 px-2">
+            <a asp-controller="FestivalUser" asp-action="create" class="rounded-full p-2 bg-primary ">
+                <svg class="fill-background"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     height="24px"
+                     width="24px">
+                    <path d="M11,13H6q-0.42,0-0.71-0.29Q5,12.43 5,12t0.29-0.71T6,11h5V6q0-0.43 0.29-0.71T12,5t0.71,0.29T13,6v5h5q0.43,0 0.71,0.29T19,12t-0.29,0.71T18,13H13v5q0,0.43-0.29,0.71T12,19t-0.71-0.29Q11,18.43 11,18V13Z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+    @if (!Model.Any())
+    {
+        <div>
+            <h3>Nog geen festivals toegevoegd</h3>
+        </div>
+    }
+    else
+    {
+        @foreach (var festivalUser in Model)
+        {
+            <div class="rounded-3xl overflow-hidden flex bg-background shadow-lg">
+                <img src="@festivalUser.Festival.FestivalImage"
+                     alt="@festivalUser.Festival.Name"
+                     class="w-48 object-cover"/>
+                <div class="px-2 py-1">
+                    <h2>@festivalUser.Festival.Name</h2>
+                    <p>@festivalUser.Festival.Location</p>
+                    <p>@festivalUser.Festival.StartDate.ToString("dd-MM-yyyy")</p>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+
